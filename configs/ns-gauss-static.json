@@ -1,0 +1,67 @@
+{
+  "backbone": "med",
+  "backbone_checkpointing": true,
+  "partitions": 512,
+  "chunks": 1,
+  "loss": "latent",
+  "static_loss_weight": 0.5,
+  "epochs": 100,
+  "batch_size": 128,
+  "eval_batch_size": 256,
+  "seed": 0,
+  "eval_every": 1,
+  "statistics_size": 1024,
+  "warmup": {
+    "functions": 8192,
+    "batch_size": 8
+  },
+  "cooldown": {
+    "fraction": 0.1,
+    "batch_size": 32,
+    "loss": "physical"
+  },
+  "cache": {
+    "directory": ".cache",
+    "variants": 1,
+    "dtype": "float16",
+    "frame_bits": 16,
+    "weight_bits": 8,
+    "codebook": null,
+    "batch_size": 32,
+    "stage": null
+  },
+  "data": {
+    "loader": "cloud",
+    "path": "data/NS-Gauss.nc",
+    "inputs": [["u", 0], ["u", 1]],
+    "outputs": [["u", 0], ["u", 1]],
+    "input_time_index": 0,
+    "output_time_index": 14,
+    "space_size": 16384,
+    "training_size": 1024,
+    "validation_size": 64,
+    "test_size": 64
+  },
+  "processor": {
+    "attention_width": 512,
+    "attention_heads": 8,
+    "hidden_layers": 1,
+    "hidden_dimension_multiplier": 1,
+    "units": 2,
+    "repeats": 4,
+    "blocks": 1,
+    "windows": 1,
+    "members": 1,
+    "mixed_precision": true,
+    "attention_backend": "cudnn",
+    "checkpointing": true
+  },
+  "optimization": {
+    "learning_rate": 0.001,
+    "final_learning_rate": 0.0001,
+    "tail_ratio": 0.1,
+    "weight_decay": 0.0001,
+    "eps": 0.0001,
+    "relative_gradient_clipping": 0.1
+  }
+}

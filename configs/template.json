@@ -1,0 +1,56 @@
+{
+  "backbone": "med",
+  "backbone_checkpointing": true,
+  "partitions": 32,
+  "chunks": 1,
+  "loss": "latent",
+  "static_loss_weight": 0.5,
+  "epochs": 10,
+  "batch_size": 32,
+  "eval_batch_size": 32,
+  "seed": 0,
+  "eval_every": 1,
+  "warmup": {
+    "functions": 4096,
+    "batch_size": 4
+  },
+  "cooldown": {
+    "fraction": 0.1,
+    "batch_size": null,
+    "loss": "physical"
+  },
+  "cache": null,
+  "data": {
+    "loader": "template",
+    "dim": 2,
+    "space_size": 1024,
+    "modes": 8,
+    "frequency": 3,
+    "seed": 0,
+    "training_size": 1024,
+    "validation_size": 64,
+    "test_size": 64
+  },
+  "processor": {
+    "attention_width": 256,
+    "attention_heads": 2,
+    "hidden_layers": 1,
+    "hidden_dimension_multiplier": 1,
+    "units": 4,
+    "repeats": 1,
+    "blocks": 1,
+    "windows": 1,
+    "members": 1,
+    "mixed_precision": true,
+    "attention_backend": "cudnn",
+    "checkpointing": false
+  },
+  "optimization": {
+    "learning_rate": 0.001,
+    "final_learning_rate": 0.0001,
+    "tail_ratio": 0.1,
+    "weight_decay": 0.0001,
+    "eps": 0.0001,
+    "relative_gradient_clipping": 0.1
+  }
+}

@@ -1,0 +1,8 @@
+# On a machine without an NVIDIA GPU, replace jax[cuda12] by jax.
+jax[cuda12]==0.10.1
+equinox==0.13.8
+optax==0.2.8
+h5py==3.16.0
+matplotlib==3.10.9
+notebook==7.5.7
+-e .

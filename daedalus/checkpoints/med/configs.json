@@ -1,0 +1,27 @@
+{
+  "architecture": {
+    "dim": 3,
+    "latent_dimension": 64,
+    "mixed_precision": true,
+    "pou_sigma": 0.5,
+    "encoder": {
+      "hidden_layers": 2,
+      "hidden_dim": 256,
+      "units": 16,
+      "unit_reps": 1,
+      "block_reps": 8
+    },
+    "decoder": {
+      "hidden_layers": 2,
+      "hidden_dim": 128,
+      "units": 16,
+      "unit_reps": 1,
+      "block_reps": 1
+    }
+  },
+  "partitioner": {
+    "aggregation": "midrange",
+    "iterations": 5,
+    "overlap": 1.2
+  }
+}

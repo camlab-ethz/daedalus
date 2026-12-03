@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "daedalus"
+version = "0.1.0"
+description = "An operator learning framework based on a pre-trained functional autoencoder"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.11"
+dependencies = ["jax", "equinox", "numpy"]
+
+[project.optional-dependencies]
+# NVIDIA GPUs (Linux): JAX with its CUDA 12 wheels
+cuda = ["jax[cuda12]"]
+# downstream training (`daedalus.downstream`)
+downstream = ["optax", "h5py"]
+# the notebooks
+notebooks = ["matplotlib", "notebook"]
+
+[tool.setuptools.packages.find]
+include = ["daedalus*"]
+
+[tool.setuptools.package-data]
+daedalus = ["checkpoints/*/*"]

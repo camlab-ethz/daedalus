@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.egg-info/
+build/
+.ipynb_checkpoints/
+runs/
+data/
+.cache/
+configs/*
+!configs/README.md
+!configs/template.json
+!configs/ns-gauss.json
+!configs/ns-gauss-static.json
